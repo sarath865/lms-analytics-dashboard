@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "LMS Analytics Dashboard API",
+    "description": "API collection for LMS Platform Analytics Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Analytics Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/analytics/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "analytics", "summary"]
+        }
+      }
+    },
+    {
+      "name": "Daily Usage",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/analytics/usage-daily",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "analytics", "usage-daily"]
+        }
+      }
+    },
+    {
+      "name": "Get Notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/notifications/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "notifications", ""]
+        }
+      }
+    },
+    {
+      "name": "Mark Notification as Read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notification_id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/notifications/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "notifications", ""]
+        }
+      }
+    },
+    {
+      "name": "WebSocket Test",
+      "request": {
+        "method": "GET",
+        "description": "Test WebSocket connection at ws://localhost:8001/ws/1"
+      }
+    }
+  ]
+}

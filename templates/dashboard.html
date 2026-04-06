@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: auto; }
+        .card { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; }
+        .stat-number { font-size: 36px; font-weight: bold; }
+        button { background: #667eea; color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #764ba2; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 LMS Analytics Dashboard</h1>
+
+        <div class="card">
+            <h2>API Test Panel</h2>
+            <button onclick="fetchSummary()">Fetch Analytics Summary</button>
+            <button onclick="fetchDailyUsage()">Fetch Daily Usage</button>
+            <button onclick="fetchNotifications()">Get Notifications</button>
+            <div id="output" style="margin-top: 20px;">
+                <pre id="result">Click a button to see API response...</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="/admin/">Admin Panel</a></li>
+                <li><a href="/api/analytics/summary">Analytics Summary API</a></li>
+                <li><a href="/api/analytics/usage-daily">Daily Usage API</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        async function fetchSummary() {
+            try {
+                const response = await fetch('/api/analytics/summary');
+                const data = await response.json();
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            } catch(error) {
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function fetchDailyUsage() {
+            try {
+                const response = await fetch('/api/analytics/usage-daily');
+                const data = await response.json();
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            } catch(error) {
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function fetchNotifications() {
+            try {
+                const response = await fetch('/api/notifications/');
+                const data = await response.json();
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            } catch(error) {
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+<script>
+    // WebSocket connection for real-time notifications
+    let ws;
+    const userId = 1;  // Admin user ID
+
+    function connectWebSocket() {
+        try {
+            ws = new WebSocket(`ws://localhost:8001/ws/${userId}`);
+
+            ws.onopen = function() {
+                console.log('✅ WebSocket Connected');
+                document.getElementById('wsStatus').innerHTML = '✅ Connected';
+                document.getElementById('wsStatus').style.color = '#28a745';
+            };
+
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                console.log('Received:', data);
+
+                if (data.type === 'notification') {
+                    // Show notification
+                    showNotification(data.title, data.message);
+                } else if (data.type === 'connection') {
+                    console.log('Connection message:', data.message);
+                }
+            };
+
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+                document.getElementById('wsStatus').innerHTML = '❌ Error';
+                document.getElementById('wsStatus').style.color = '#dc3545';
+            };
+
+            ws.onclose = function() {
+                console.log('WebSocket disconnected, reconnecting in 5 seconds...');
+                document.getElementById('wsStatus').innerHTML = '⚠️ Reconnecting';
+                document.getElementById('wsStatus').style.color = '#ffc107';
+                setTimeout(connectWebSocket, 5000);
+            };
+        } catch (error) {
+            console.error('Connection error:', error);
+            setTimeout(connectWebSocket, 5000);
+        }
+    }
+
+    function showNotification(title, message) {
+        const container = document.getElementById('notificationList');
+        if (!container) return;
+
+        const notifDiv = document.createElement('div');
+        notifDiv.style.cssText = `
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            animation: slideIn 0.3s ease;
+        `;
+        notifDiv.innerHTML = `
+            <strong>${title}</strong>
+            <p style="margin: 5px 0;">${message}</p>
+            <small>${new Date().toLocaleTimeString()}</small>
+        `;
+        container.prepend(notifDiv);
+
+        // Keep only last 10 notifications
+        while(container.children.length > 10) {
+            container.removeChild(container.lastChild);
+        }
+    }
+
+    // Start WebSocket connection when page loads
+    connectWebSocket();
+
+    // Send ping every 30 seconds to keep connection alive
+    setInterval(() => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send('ping');
+        }
+    }, 30000);
+</script>
+<div class="card">
+    <h2>🔔 Real-time Notifications</h2>
+    <div id="wsStatus" style="color: #28a745;">Connecting...</div>
+    <div id="notificationList" style="max-height: 300px; overflow-y: auto; margin-top: 10px;">
+        <p>Waiting for notifications...</p>
+    </div>
+</div>
+</body>
+</html>
