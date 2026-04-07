@@ -1,37 +1,19 @@
-# 📊 LMS Analytics Dashboard & Notification System
+# Learning Management System (LMS) with Real-Time Chat
 
-A comprehensive analytics dashboard and real-time notification system for LMS platform with Django REST Framework and FastAPI WebSockets.
+A complete Learning Management System with real-time collaboration features including WebSocket-based chat, file sharing, notifications, and admin analytics.
 
 ## 🚀 Features
 
-- **Real-time Analytics Dashboard** - Monitor platform usage metrics
-- **API Usage Tracking** - Track and analyze API calls per user
-- **Subscription Analytics** - Plan distribution and user statistics
-- **In-app Notifications** - Real-time notifications via WebSockets
-- **Email Notifications** - Async email alerts using Celery
-- **Interactive Charts** - Visualize data with Chart.js
-- **Admin Panel** - Full management interface
+### Core LMS Features
+- User authentication (Students & Instructors)
+- Course management
+- Admin dashboard
 
-## 🛠️ Tech Stack
+### Real-Time Collaboration (Task 4)
+- ✅ **Real-time Chat** - One-to-one and group chat using WebSockets
+- ✅ **File Sharing** - Share images, PDFs, and documents in chat
+- ✅ **Real-time Notifications** - Instant alerts for messages
+- ✅ **Admin Analytics Dashboard** - Chat usage statistics with Chart.js
+- ✅ **User Status** - Online/offline indicators and last seen tracking
 
-| Technology | Purpose |
-|------------|---------|
-| Django 5.0 + DRF | Backend API & Admin |
-| FastAPI | WebSocket Server |
-| SQLite | Database |
-| Celery + Redis | Async Tasks |
-| Chart.js | Data Visualization |
-| HTML/CSS/JS | Frontend Dashboard |
-
-## 📋 Prerequisites
-
-- Python 3.11+
-- pip (Python package manager)
-- Redis (for Celery, optional)
-
-## 🔧 Installation
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/yourusername/lms-analytics-dashboard.git
-cd lms-analytics-dashboard
+## 🏗️ Architecture

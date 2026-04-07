@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 
     # Custom apps
     'analytics_api',
+    'chat_analytics',
 ]
 
 MIDDLEWARE = [
