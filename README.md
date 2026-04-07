@@ -16,4 +16,5 @@ A complete Learning Management System with real-time collaboration features incl
 - ✅ **Admin Analytics Dashboard** - Chat usage statistics with Chart.js
 - ✅ **User Status** - Online/offline indicators and last seen tracking
 
-## 🏗️ Architecture
+
+
